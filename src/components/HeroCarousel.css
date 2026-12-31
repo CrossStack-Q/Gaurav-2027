@@ -1,0 +1,32 @@
+.carousel { background: #f5f7f9; }
+
+/* All slides share one grid cell: the viewport fits the tallest image and nothing is cropped. */
+.carousel-viewport { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); touch-action: pan-y pinch-zoom; }
+
+.carousel-slide { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
+.carousel-slide.active { opacity: 1; visibility: visible; }
+.carousel-slide img { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 9; max-height: min(80vh, 680px); object-fit: contain; user-select: none; }
+
+.carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #ffffffe6; color: #10243a; box-shadow: 0 4px 14px #00000030; cursor: pointer; }
+.carousel-arrow.prev { left: 16px; }
+.carousel-arrow.next { right: 16px; }
+.carousel-arrow:hover { background: #f47732; color: #fff; }
+
+.carousel-controls { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 8px; background: #fff; }
+.carousel-dot { width: 30px; height: 30px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.carousel-dot::before { content: ''; width: 10px; height: 10px; border-radius: 10px; background: #c3ccd4; transition: .3s; }
+.carousel-dot.active::before { width: 28px; background: #f47732; }
+.carousel-dot.active { width: 40px; }
+.carousel-toggle { width: 30px; height: 30px; margin-left: 8px; display: grid; place-items: center; border: 1px solid #c3ccd4; border-radius: 50%; background: #fff; color: #10243a; cursor: pointer; }
+
+.carousel button:focus-visible { outline: 2px solid #f47732; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .carousel-arrow { width: 34px; height: 34px; }
+  .carousel-arrow.prev { left: 6px; }
+  .carousel-arrow.next { right: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide, .carousel-dot::before { transition: none; }
+}
